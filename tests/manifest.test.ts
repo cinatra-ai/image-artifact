@@ -45,6 +45,25 @@ describe("image-artifact — the declared props version", () => {
   });
 });
 
+describe("image-artifact — the forms it serves inline", () => {
+  const INLINE = [
+    "image/png",
+    "image/jpeg",
+    "image/gif",
+    "image/webp",
+    "image/svg+xml",
+  ];
+
+  it("names each inline form exactly on the preview renderer, never a wildcard", () => {
+    expect(renderers.preview.representations).toEqual(INLINE);
+    expect(imageArtifactManifest.ui.renderers.preview?.representations).toEqual(INLINE);
+  });
+
+  it("keeps the detail renderer on the whole family", () => {
+    expect(renderers.detail.representations).toEqual(["image/*"]);
+  });
+});
+
 describe("image-artifact — every renderer resolves through the package exports", () => {
   it("names an exports subpath, and a file on disk, for each declared entry", () => {
     for (const slot of Object.keys(renderers)) {

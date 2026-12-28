@@ -45,7 +45,14 @@ export const imageArtifactManifest: SemanticArtifactManifest = {
       preview: {
         entry: "./src/renderers/preview.tsx",
         propsApiVersion: 2,
-        representations: ["image/*"],
+        // The exact forms this package serves inline; a wildcard names none.
+        representations: [
+          "image/png",
+          "image/jpeg",
+          "image/gif",
+          "image/webp",
+          "image/svg+xml",
+        ],
       },
       listRow: {
         entry: "./src/renderers/list-row.tsx",
