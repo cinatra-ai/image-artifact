@@ -63,7 +63,11 @@
             "entry": "./src/renderers/preview.tsx",
             "propsApiVersion": 2,
             "representations": [
-              "image/*"
+              "image/png",
+              "image/jpeg",
+              "image/gif",
+              "image/webp",
+              "image/svg+xml"
             ]
           },
           "listRow": {
